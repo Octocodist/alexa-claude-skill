@@ -1,0 +1,26 @@
+# --- Secrets: NEVER commit these ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+**/secrets/
+# ASK CLI local credentials/state
+.ask/
+ask-states.json
+ask-resources.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

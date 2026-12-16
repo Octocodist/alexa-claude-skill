@@ -1,0 +1,227 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "opa assistent",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": [
+            "fertig",
+            "das wars",
+            "tschüss",
+            "auf wiedersehen"
+          ]
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "NachrichtenIntent",
+          "slots": [],
+          "samples": [
+            "nachrichten",
+            "die nachrichten",
+            "was gibt es neues",
+            "was gibt es neues heute",
+            "lies mir die nachrichten vor",
+            "was sind die neuesten nachrichten",
+            "was ist heute passiert"
+          ]
+        },
+        {
+          "name": "FrageIntent",
+          "slots": [
+            {
+              "name": "frage",
+              "type": "FreiText"
+            }
+          ],
+          "samples": [
+            "{frage}",
+            "frage {frage}",
+            "ich habe eine frage {frage}",
+            "ich möchte wissen {frage}",
+            "sag mir {frage}",
+            "erklär mir {frage}",
+            "weisst du {frage}",
+            "kannst du mir sagen {frage}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "FreiText",
+          "values": [
+            {
+              "name": {
+                "value": "wie wird das wetter morgen"
+              }
+            },
+            {
+              "name": {
+                "value": "was gibt es neues in der schweiz"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat gestern das spiel gewonnen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie alt ist der papst"
+              }
+            },
+            {
+              "name": {
+                "value": "was ist die hauptstadt von australien"
+              }
+            },
+            {
+              "name": {
+                "value": "erzähl mir einen witz"
+              }
+            },
+            {
+              "name": {
+                "value": "wie koche ich eine gute rindssuppe"
+              }
+            },
+            {
+              "name": {
+                "value": "wann ist ostern nächstes jahr"
+              }
+            },
+            {
+              "name": {
+                "value": "was ist heute in der welt passiert"
+              }
+            },
+            {
+              "name": {
+                "value": "wie viele einwohner hat wien"
+              }
+            },
+            {
+              "name": {
+                "value": "warum ist der himmel blau"
+              }
+            },
+            {
+              "name": {
+                "value": "wer war der erste mensch auf dem mond"
+              }
+            },
+            {
+              "name": {
+                "value": "was bedeutet das wort nachhaltig"
+              }
+            },
+            {
+              "name": {
+                "value": "wie spät ist es in new york"
+              }
+            },
+            {
+              "name": {
+                "value": "welche medikamente helfen gegen kopfschmerzen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hoch ist das matterhorn"
+              }
+            },
+            {
+              "name": {
+                "value": "was kostet ein liter benzin"
+              }
+            },
+            {
+              "name": {
+                "value": "wer ist der bundespräsident"
+              }
+            },
+            {
+              "name": {
+                "value": "lies mir ein kurzes gedicht vor"
+              }
+            },
+            {
+              "name": {
+                "value": "was läuft heute abend im fernsehen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie geht es dem fc basel"
+              }
+            },
+            {
+              "name": {
+                "value": "wie lange kocht man ein ei"
+              }
+            },
+            {
+              "name": {
+                "value": "was ist eine künstliche intelligenz"
+              }
+            },
+            {
+              "name": {
+                "value": "wo liegt sizilien"
+              }
+            },
+            {
+              "name": {
+                "value": "hallo"
+              }
+            },
+            {
+              "name": {
+                "value": "danke"
+              }
+            },
+            {
+              "name": {
+                "value": "und was noch"
+              }
+            },
+            {
+              "name": {
+                "value": "mehr dazu"
+              }
+            },
+            {
+              "name": {
+                "value": "wie war das nochmal"
+              }
+            },
+            {
+              "name": {
+                "value": "ja bitte erzähl weiter"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

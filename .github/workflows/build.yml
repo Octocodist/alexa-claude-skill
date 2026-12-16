@@ -1,0 +1,26 @@
+name: Test and build Lambda zip
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout does not support SHA-256 repositories, so clone with plain git.
+      - name: Clone
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" repo
+          cd repo && git fetch --depth 1 origin "${{ github.sha }}" && git checkout -q "${{ github.sha }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install, test, zip
+        working-directory: repo/lambda
+        run: |
+          npm ci --omit=dev
+          npm test
+          npm run zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lambda-zip
+          path: repo/dist/lambda.zip

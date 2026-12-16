@@ -1,0 +1,17 @@
+{
+  "name": "opa-assistent-lambda",
+  "version": "1.0.0",
+  "description": "Backend for the German Alexa skill 'Opa Assistent' (Claude with web search).",
+  "main": "index.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "zip": "rm -f ../dist/lambda.zip && mkdir -p ../dist && zip -qr ../dist/lambda.zip index.js claude.js speech.js package.json node_modules"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
+  }
+}

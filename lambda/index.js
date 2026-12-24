@@ -35,7 +35,9 @@ async function answer(handlerInput, question) {
 
   // Say "one moment" while Claude works, but don't wait for it longer than necessary.
   const progressive = sendProgressive(handlerInput, 'Moment, ich schaue nach.');
-  const result = await askClaude(history, question);
+  // debugTimeoutMs only exists in hand-made Lambda test events (Alexa never sends it).
+  const debugTimeoutMs = Number(handlerInput.requestEnvelope.request.debugTimeoutMs) || undefined;
+  const result = await askClaude(history, question, { timeoutMs: debugTimeoutMs });
   await progressive;
 
   if (result.error) {

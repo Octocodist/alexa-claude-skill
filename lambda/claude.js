@@ -79,8 +79,9 @@ function extractText(response) {
     .trim();
 }
 
-async function send(req) {
-  const call = (r) => (r.betas ? getClient().beta.messages.create(r) : getClient().messages.create(r));
+async function send(req, timeoutMs) {
+  const opts = timeoutMs ? { timeout: timeoutMs } : undefined;
+  const call = (r) => (r.betas ? getClient().beta.messages.create(r, opts) : getClient().messages.create(r, opts));
   try {
     return await call(req);
   } catch (err) {
@@ -94,15 +95,20 @@ async function send(req) {
 }
 
 // Returns { text } on success or { error: 'timeout' | 'refusal' | 'auth' | 'rate_limit' | 'other' }.
-async function askClaude(history, question) {
+async function askClaude(history, question, { timeoutMs } = {}) {
   const req = buildRequest(history, question);
+  const started = Date.now();
   try {
-    const response = await send(req);
+    const response = await send(req, timeoutMs);
+    console.log(JSON.stringify({ event: 'claude_ok', model: response.model, ms: Date.now() - started,
+      stop_reason: response.stop_reason, usage: response.usage }));
     if (response.stop_reason === 'refusal') return { error: 'refusal' };
     const text = extractText(response);
     if (!text) return { error: 'other' };
     return { text };
   } catch (err) {
+    console.log(JSON.stringify({ event: 'claude_error', model: req.model, ms: Date.now() - started,
+      type: err && err.constructor && err.constructor.name, status: err && err.status, message: err && String(err.message).slice(0, 300) }));
     if (err instanceof Anthropic.APIConnectionTimeoutError) return { error: 'timeout' };
     if (err instanceof Anthropic.AuthenticationError) return { error: 'auth' };
     if (err instanceof Anthropic.RateLimitError) return { error: 'rate_limit' };

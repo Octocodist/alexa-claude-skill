@@ -15,11 +15,7 @@ const WEITER_WAIT_MS = 6000;
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 const TEXT = {
-  hello: [
-    'Servus! Was willst du wissen?',
-    'Servus! Schön, dass du da bist. Was darf es sein?',
-    'Servus! Frag mich, was du willst, Nachrichten, Sport oder einfach so.',
-  ],
+  hello: ['Servus Ernstl, was gibts?'],
   bye: ['Pfiat di! Bis bald.', 'Pfiat di, und lass es dir gut gehen!', 'Pfiat di! War mir eine Freude.'],
   reprompt: ['Willst du noch was wissen?', 'Noch eine Frage?', 'Sonst noch was?'],
   filler1: [

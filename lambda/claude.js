@@ -8,7 +8,9 @@ const EFFORT = process.env.CLAUDE_EFFORT || 'low';
 const TIMEZONE = process.env.TIMEZONE || 'Europe/Zurich';
 const COUNTRY = process.env.COUNTRY || 'CH';
 // Alexa waits about 8 seconds for an answer. Leave room for Lambda start-up and the reply.
-const TIMEOUT_MS = Number(process.env.CLAUDE_TIMEOUT_MS || 6500);
+const TIMEOUT_MS = Number(process.env.CLAUDE_TIMEOUT_MS || 7000);
+// The basic search tool is faster than the newer one with dynamic filtering (no extra code-execution step).
+const SEARCH_TOOL = process.env.SEARCH_TOOL || 'web_search_20250305';
 const WEB_SEARCH = (process.env.WEB_SEARCH || 'on') !== 'off';
 // Fast mode: same model, up to 2.5x faster output, at premium pricing. Only some models support it.
 const FAST_MODE = (process.env.FAST_MODE || 'on') !== 'off';
@@ -54,7 +56,7 @@ function buildRequest(history, question) {
   };
   if (WEB_SEARCH) {
     req.tools = [{
-      type: 'web_search_20260318',
+      type: SEARCH_TOOL,
       name: 'web_search',
       max_uses: 1,
       user_location: { type: 'approximate', country: COUNTRY, timezone: TIMEZONE },

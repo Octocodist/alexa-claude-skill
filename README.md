@@ -40,6 +40,7 @@ If a key is ever committed by accident, revoke it immediately at console.anthrop
 | `SKILL_ID` | – (recommended) | `amzn1.ask.skill...` – Lambda then answers only this skill |
 | `CLAUDE_MODEL` | `claude-opus-5-5` | Use `claude-haiku-5-5` if answers often time out (faster, much cheaper) |
 | `CLAUDE_EFFORT` | `low` | `low` keeps answers fast |
+| `FAST_MODE` | `on` | Claude fast mode (Opus 5.5: up to 2.5x faster output, 2x price). `off` for standard speed |
 | `CLAUDE_TIMEOUT_MS` | `6500` | Must stay below Alexa's 8 s |
 | `WEB_SEARCH` | `on` | `off` disables internet search |
 | `TIMEZONE` / `COUNTRY` | `Europe/Zurich` / `CH` | Date in the prompt and local search results |

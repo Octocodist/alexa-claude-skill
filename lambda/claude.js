@@ -10,6 +10,9 @@ const COUNTRY = process.env.COUNTRY || 'CH';
 // Alexa waits about 8 seconds for an answer. Leave room for Lambda start-up and the reply.
 const TIMEOUT_MS = Number(process.env.CLAUDE_TIMEOUT_MS || 6500);
 const WEB_SEARCH = (process.env.WEB_SEARCH || 'on') !== 'off';
+// Fast mode: same model, up to 2.5x faster output, at premium pricing. Only some models support it.
+const FAST_MODE = (process.env.FAST_MODE || 'on') !== 'off';
+const FAST_MODELS = /^claude-(opus-5-5|fable-5-2|mythos-5-2)$/;
 
 let client;
 function getClient() {
@@ -26,6 +29,8 @@ function systemPrompt(now = new Date()) {
   });
   return [
     'Du bist ein freundlicher Sprachassistent auf einem Amazon Echo. Du sprichst mit einem älteren Herrn.',
+    'Geschwindigkeit ist das Wichtigste: Alexa wartet nur wenige Sekunden. Antworte sofort und knapp, ohne Einleitung und ohne lange zu überlegen.',
+    'Suche höchstens einmal im Internet, mit einer kurzen, genauen Suchanfrage, und antworte dann direkt mit dem, was du gefunden hast.',
     `Heute ist ${today}.`,
     'Antworte immer auf Deutsch, in einfachen, ganzen Sätzen, so wie man es laut sagt.',
     'Halte dich kurz: meistens zwei bis vier Sätze. Nur wenn er ausdrücklich mehr wissen will, darfst du länger antworten.',
@@ -51,12 +56,15 @@ function buildRequest(history, question) {
     req.tools = [{
       type: 'web_search_20260318',
       name: 'web_search',
-      max_uses: 2,
+      max_uses: 1,
       user_location: { type: 'approximate', country: COUNTRY, timezone: TIMEZONE },
     }];
   }
-  // Server-side refusal fallback, supported on the current Opus/Sonnet/Fable models.
-  if (/^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL)) {
+  if (FAST_MODE && FAST_MODELS.test(MODEL)) {
+    req.speed = 'fast';
+  } else if (/^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL)) {
+    // Server-side refusal fallback, supported on the current Opus/Sonnet/Fable models.
+    // Left out in fast mode to keep the request as lean and quick as possible.
     req.betas = ['server-side-fallback-2026-07-01'];
     req.fallbacks = 'default';
   }
@@ -71,13 +79,25 @@ function extractText(response) {
     .trim();
 }
 
+async function send(req) {
+  const call = (r) => (r.betas ? getClient().beta.messages.create(r) : getClient().messages.create(r));
+  try {
+    return await call(req);
+  } catch (err) {
+    // Fast mode has its own rate limit: fall back to standard speed once.
+    if (req.speed && err instanceof Anthropic.RateLimitError) {
+      const { speed, ...standard } = req;
+      return call(standard);
+    }
+    throw err;
+  }
+}
+
 // Returns { text } on success or { error: 'timeout' | 'refusal' | 'auth' | 'rate_limit' | 'other' }.
 async function askClaude(history, question) {
   const req = buildRequest(history, question);
   try {
-    const response = req.betas
-      ? await getClient().beta.messages.create(req)
-      : await getClient().messages.create(req);
+    const response = await send(req);
     if (response.stop_reason === 'refusal') return { error: 'refusal' };
     const text = extractText(response);
     if (!text) return { error: 'other' };

@@ -1,5 +1,5 @@
 'use strict';
-for (const k of ['CLAUDE_MODEL', 'CLAUDE_EFFORT', 'CLAUDE_TIMEOUT_MS', 'WEB_SEARCH', 'TIMEZONE', 'COUNTRY']) delete process.env[k];
+for (const k of ['FAST_MODE', 'CLAUDE_MODEL', 'CLAUDE_EFFORT', 'CLAUDE_TIMEOUT_MS', 'WEB_SEARCH', 'TIMEZONE', 'COUNTRY']) delete process.env[k];
 const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
@@ -21,7 +21,8 @@ test('buildRequest uses web search, effort and history', () => {
   assert.strictEqual(req.output_config.effort, 'low');
   assert.strictEqual(req.tools[0].type, 'web_search_20260318');
   assert.strictEqual(req.messages.length, 3);
-  assert.strictEqual(req.fallbacks, 'default');
+  assert.strictEqual(req.speed, 'fast');
+  assert.strictEqual(req.tools[0].max_uses, 1);
   assert.ok(!('thinking' in req));
 });
 

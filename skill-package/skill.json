@@ -30,7 +30,7 @@
     "apis": {
       "custom": {
         "endpoint": {
-          "uri": "arn:aws:lambda:eu-west-1:YOUR_ACCOUNT_ID:function:opa-assistent"
+          "uri": "arn:aws:lambda:eu-west-1:YOUR_ACCOUNT_ID:function:opa-weihnachten"
         }
       }
     },

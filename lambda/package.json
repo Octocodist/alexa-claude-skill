@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
-    "zip": "rm -f ../dist/lambda.zip && mkdir -p ../dist && zip -qr ../dist/lambda.zip index.js claude.js speech.js package.json node_modules"
+    "zip": "rm -f ../dist/lambda.zip && mkdir -p ../dist && zip -qr ../dist/lambda.zip index.js claude.js speech.js pending.js package.json node_modules"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

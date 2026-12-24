@@ -41,10 +41,23 @@ function envelope(request, attributes = {}) {
   };
 }
 
-function loadHandler(fakeAsk) {
+function fakeStore() {
+  const items = {};
+  return {
+    items,
+    started: [],
+    async startBackground(job) { this.started.push(job); items[job.sessionId] = { status: 'pending', question: job.question }; },
+    async saveResult(id, question, r) { items[id] = { status: r.text ? 'done' : 'error', question, text: r.text, error: r.error }; },
+    async getPending(id) { return items[id] || null; },
+    async clearPending(id) { delete items[id]; },
+  };
+}
+
+function loadHandler(fakeAsk, store = fakeStore()) {
   const claudePath = path.join(__dirname, '..', 'claude.js');
   require.cache[require.resolve(claudePath)] = { exports: { askClaude: fakeAsk } };
   delete require.cache[require.resolve('../index')];
+  require('../pending').useStore(store);
   return require('../index').handler;
 }
 
@@ -63,14 +76,48 @@ test('FrageIntent answers and keeps history', async () => {
   assert.deepStrictEqual(calls, [[0, 'was ist die hauptstadt der schweiz']]);
 });
 
-test('timeout gives a friendly message', async () => {
-  const handler = loadHandler(async () => ({ error: 'timeout' }));
+test('timeout hands off to the background and "weiter" picks the answer up', async () => {
+  const store = fakeStore();
+  const handler = loadHandler(async () => ({ error: 'timeout' }), store);
   const res = await invoke(handler, envelope({ type: 'IntentRequest', intent: { name: 'NachrichtenIntent', slots: {} } }));
-  assert.match(res.response.outputSpeech.ssml, /zu lange gedauert/);
+  assert.match(res.response.outputSpeech.ssml, /weiter/);
+  assert.strictEqual(store.started.length, 1);
+  assert.strictEqual(store.started[0].sessionId, 's');
+
+  // The background run finishes...
+  await store.saveResult('s', store.started[0].question, { text: 'Rapid hat 2:0 gewonnen.' });
+  // ...and "weiter" reads it out and remembers it.
+  const res2 = await invoke(handler, envelope({ type: 'IntentRequest', intent: { name: 'WeiterIntent', slots: {} } }));
+  assert.match(res2.response.outputSpeech.ssml, /Rapid hat 2:0 gewonnen/);
+  assert.strictEqual(res2.sessionAttributes.history.length, 2);
+  assert.strictEqual(store.items.s, undefined);
+});
+
+test('"weiter" said as a free question also continues a pending answer', async () => {
+  const store = fakeStore();
+  await store.saveResult('s', 'frage', { text: 'Fertig.' });
+  const handler = loadHandler(async () => { throw new Error('should not ask Claude'); }, store);
+  const res = await invoke(handler, envelope({ type: 'IntentRequest', intent: { name: 'FrageIntent', slots: { frage: { name: 'frage', value: 'weiter' } } } }));
+  assert.match(res.response.outputSpeech.ssml, /Fertig\./);
+});
+
+test('stop says Pfiat di', async () => {
+  const handler = loadHandler(async () => ({ text: 'x' }));
+  const res = await invoke(handler, envelope({ type: 'IntentRequest', intent: { name: 'AMAZON.StopIntent', slots: {} } }));
+  assert.match(res.response.outputSpeech.ssml, /Pfiat di/);
+  assert.strictEqual(res.response.shouldEndSession, true);
+});
+
+test('worker event saves the answer', async () => {
+  const store = fakeStore();
+  const handler = loadHandler(async (h, q) => ({ text: `Antwort auf ${q}` }), store);
+  const out = await handler({ opaWorker: true, sessionId: 'abc', question: 'wie hat rapid gespielt', history: [] }, {});
+  assert.deepStrictEqual(out, { ok: true });
+  assert.strictEqual(store.items.abc.text, 'Antwort auf wie hat rapid gespielt');
 });
 
 test('launch greets in German', async () => {
   const handler = loadHandler(async () => ({ text: 'x' }));
   const res = await invoke(handler, envelope({ type: 'LaunchRequest' }));
-  assert.match(res.response.outputSpeech.ssml, /Was möchtest du wissen/);
+  assert.match(res.response.outputSpeech.ssml, /Servus/);
 });

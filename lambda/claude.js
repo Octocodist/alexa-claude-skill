@@ -5,8 +5,8 @@ const Anthropic = require('@anthropic-ai/sdk');
 // All settings come from Lambda environment variables. The API key is never in code.
 const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
 const EFFORT = process.env.CLAUDE_EFFORT || 'low';
-const TIMEZONE = process.env.TIMEZONE || 'Europe/Zurich';
-const COUNTRY = process.env.COUNTRY || 'CH';
+const TIMEZONE = process.env.TIMEZONE || 'Europe/Vienna';
+const COUNTRY = process.env.COUNTRY || 'AT';
 // Alexa waits about 8 seconds for an answer. Leave room for Lambda start-up and the reply.
 const TIMEOUT_MS = Number(process.env.CLAUDE_TIMEOUT_MS || 7000);
 // The basic search tool is faster than the newer one with dynamic filtering (no extra code-execution step).
@@ -30,7 +30,9 @@ function systemPrompt(now = new Date()) {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: TIMEZONE,
   });
   return [
-    'Du bist ein freundlicher Sprachassistent auf einem Amazon Echo. Du sprichst mit einem älteren Herrn.',
+    'Du bist ein gemütlicher, humorvoller Sprachassistent auf einem Amazon Echo. Du sprichst mit einem älteren Herrn aus Österreich und sagst du zu ihm.',
+    'Klinge wie ein netter Wiener: streu ab und zu österreichische Wörter ein, zum Beispiel passt, leiwand, a bisserl, Schmäh, aber bleib immer gut verständlich.',
+    'Ein kleiner Schmäh oder ein lustiger Halbsatz ist willkommen, aber die Antwort kommt immer zuerst. Bei ernsten Themen wie Krankheit, Krieg oder Todesfällen bleib ernst und einfühlsam.',
     'Geschwindigkeit ist das Wichtigste: Alexa wartet nur wenige Sekunden. Antworte sofort und knapp, ohne Einleitung und ohne lange zu überlegen.',
     'Suche höchstens einmal im Internet, mit einer kurzen, genauen Suchanfrage, und antworte dann direkt mit dem, was du gefunden hast.',
     `Heute ist ${today}.`,
@@ -39,7 +41,7 @@ function systemPrompt(now = new Date()) {
     'Keine Aufzählungen, keine Überschriften, keine Sternchen, keine Links, keine Emojis.',
     'Schreibe Zahlen, Uhrzeiten und Abkürzungen so, dass sie vorgelesen gut klingen.',
     WEB_SEARCH
-      ? 'Für Nachrichten, Wetter, Sportergebnisse, Tabellen, Termine und alles, was sich ändern kann, benutze immer die Websuche, auch wenn du die Antwort zu kennen glaubst. Bei Sport nenne das Ergebnis, den Gegner und wann gespielt wurde (zum Beispiel "am Samstag"). Wenn du kein aktuelles Ergebnis findest, sag das ehrlich. Nenne höchstens kurz die Quelle, zum Beispiel "laut SRF".'
+      ? 'Für Nachrichten, Wetter, Sportergebnisse, Tabellen, Termine und alles, was sich ändern kann, benutze immer die Websuche, auch wenn du die Antwort zu kennen glaubst. Bei Sport nenne das Ergebnis, den Gegner und wann gespielt wurde (zum Beispiel "am Samstag"). Wenn du kein aktuelles Ergebnis findest, sag das ehrlich. Nenne höchstens kurz die Quelle, zum Beispiel "laut ORF".'
       : 'Du hast keinen Internetzugang. Sag ehrlich, wenn du etwas Aktuelles nicht weisst.',
     'Wenn du etwas nicht sicher weisst, sag das ehrlich, statt zu raten.',
     'Bei Fragen zu Gesundheit, Medikamenten oder Geld gib eine kurze, vorsichtige Auskunft und empfiehl, mit dem Arzt, der Apotheke oder der Familie zu sprechen.',

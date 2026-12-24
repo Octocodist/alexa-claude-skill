@@ -17,11 +17,20 @@
             "fertig",
             "das wars",
             "tschüss",
-            "auf wiedersehen"
+            "auf wiedersehen",
+            "pfiati",
+            "pfiat di",
+            "baba",
+            "habe die ehre",
+            "danke das wars"
           ]
         },
         {
           "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
           "samples": []
         },
         {
@@ -65,6 +74,24 @@
             "erklär mir {frage}",
             "weisst du {frage}",
             "kannst du mir sagen {frage}"
+          ]
+        },
+        {
+          "name": "WeiterIntent",
+          "slots": [],
+          "samples": [
+            "weiter",
+            "und weiter",
+            "mach weiter",
+            "erzähl weiter",
+            "und jetzt",
+            "hast du es",
+            "hast du es schon",
+            "was ist jetzt",
+            "sag schon",
+            "na und",
+            "und was ist",
+            "bist du fertig"
           ]
         }
       ],
@@ -330,6 +357,71 @@
             {
               "name": {
                 "value": "wer gewinnt die tour de france"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat rapid wien gespielt"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat sturm graz gespielt"
+              }
+            },
+            {
+              "name": {
+                "value": "wie steht es in der bundesliga in österreich"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat das skirennen in kitzbühel gewonnen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat marcel hirscher abgeschnitten"
+              }
+            },
+            {
+              "name": {
+                "value": "wann ist das neujahrskonzert"
+              }
+            },
+            {
+              "name": {
+                "value": "was gibt es neues in wien"
+              }
+            },
+            {
+              "name": {
+                "value": "wie wird das wetter in wien"
+              }
+            },
+            {
+              "name": {
+                "value": "wer ist der bundeskanzler"
+              }
+            },
+            {
+              "name": {
+                "value": "was kostet das klimaticket"
+              }
+            },
+            {
+              "name": {
+                "value": "wann spielt österreich"
+              }
+            },
+            {
+              "name": {
+                "value": "wie ist das spiel von salzburg ausgegangen"
+              }
+            },
+            {
+              "name": {
+                "value": "was gibt es neues im orf"
               }
             }
           ]

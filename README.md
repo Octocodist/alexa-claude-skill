@@ -41,7 +41,10 @@ If a key is ever committed by accident, revoke it immediately at console.anthrop
 | `CLAUDE_MODEL` | `claude-opus-5-5` | Use `claude-haiku-5-5` if answers often time out (faster, much cheaper) |
 | `CLAUDE_EFFORT` | `low` | `low` keeps answers fast |
 | `FAST_MODE` | `on` | Claude fast mode (Opus 5.5: up to 2.5x faster output, 2x price). `off` for standard speed |
-| `CLAUDE_TIMEOUT_MS` | `7000` | Must stay below Alexa's 8 s |
+| `CLAUDE_TIMEOUT_MS` | `6300` | Fast try. Must stay below Alexa's 8 s |
+| `BACKGROUND_TIMEOUT_MS` | `25000` | Slow answers finish in the background; grandpa says "weiter" |
+| `ANSWER_TABLE` | `opa-antworten` | DynamoDB table (partition key `pk`, String) for "weiter" |
+| `TIMEZONE` / `COUNTRY` | `Europe/Vienna` / `AT` | Used for "today" and local news |
 | `WEB_SEARCH` | `on` | `off` disables internet search |
 | `SEARCH_TOOL` | `web_search_20250305` | Basic search (fastest). `web_search_20260318` filters results better but is slower |
 | `TIMEZONE` / `COUNTRY` | `Europe/Zurich` / `CH` | Date in the prompt and local search results |
@@ -68,3 +71,13 @@ If a key is ever committed by accident, revoke it immediately at console.anthrop
 ```
 cd lambda && npm install && npm test
 ```
+
+## Slow answers ("weiter" mode)
+
+If Claude needs longer than about 6 seconds, Alexa says something like *"Das dauert heute ein bisserl länger. Sag einfach weiter"*. The Lambda keeps working in the background (it invokes itself asynchronously) and stores the answer in DynamoDB. Saying **"weiter"** (or "ja", "und?", "hast du es?") reads it out.
+
+Setup once:
+1. DynamoDB table `opa-antworten`, partition key `pk` (String).
+2. Inline policy on the Lambda role: `dynamodb:GetItem/PutItem/DeleteItem/UpdateItem` on that table, and `lambda:InvokeFunction` on the function itself.
+3. Lambda timeout 30 s (Configuration, General configuration).
+4. In the interaction model: `WeiterIntent` and `AMAZON.YesIntent` (already in `de-DE.json`).

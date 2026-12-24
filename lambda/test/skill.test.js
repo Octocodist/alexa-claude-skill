@@ -48,7 +48,8 @@ function loadHandler(fakeAsk) {
 }
 
 function invoke(handler, env) {
-  return new Promise((resolve, reject) => handler(env, {}, (err, res) => (err ? reject(err) : resolve(res))));
+  assert.strictEqual(handler.length, 2, 'handler must be async (event, context), no callback');
+  return handler(env, {});
 }
 
 test('FrageIntent answers and keeps history', async () => {

@@ -170,4 +170,6 @@ const builder = Alexa.SkillBuilders.custom()
 // Only answer requests from this skill when SKILL_ID is set in Lambda.
 if (process.env.SKILL_ID) builder.withSkillId(process.env.SKILL_ID);
 
-exports.handler = builder.lambda();
+// Node.js 24+ on Lambda only supports async handlers (no callback), so invoke the skill directly.
+const skill = builder.create();
+exports.handler = async (event, context) => skill.invoke(event, context);

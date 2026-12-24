@@ -42,7 +42,10 @@
             "was gibt es neues heute",
             "lies mir die nachrichten vor",
             "was sind die neuesten nachrichten",
-            "was ist heute passiert"
+            "was ist heute passiert",
+            "sportnachrichten",
+            "die sportnachrichten",
+            "was gibt es neues im sport"
           ]
         },
         {
@@ -217,6 +220,116 @@
             {
               "name": {
                 "value": "ja bitte erzähl weiter"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat der fc bayern gespielt"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat in der bundesliga gewonnen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie steht es in der champions league"
+              }
+            },
+            {
+              "name": {
+                "value": "wer führt in der tabelle"
+              }
+            },
+            {
+              "name": {
+                "value": "wann spielt die nationalmannschaft"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat das skirennen gewonnen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie ist das formel eins rennen ausgegangen"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat roger federer gespielt"
+              }
+            },
+            {
+              "name": {
+                "value": "wer ist weltmeister geworden"
+              }
+            },
+            {
+              "name": {
+                "value": "was gibt es neues aus dem sport"
+              }
+            },
+            {
+              "name": {
+                "value": "wie ist das spiel gestern ausgegangen"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat das tor geschossen"
+              }
+            },
+            {
+              "name": {
+                "value": "was ist heute in deutschland passiert"
+              }
+            },
+            {
+              "name": {
+                "value": "was gibt es neues aus österreich"
+              }
+            },
+            {
+              "name": {
+                "value": "was sagt die politik zur rente"
+              }
+            },
+            {
+              "name": {
+                "value": "wie ist die lage in der ukraine"
+              }
+            },
+            {
+              "name": {
+                "value": "was ist mit dem wetter am wochenende"
+              }
+            },
+            {
+              "name": {
+                "value": "wer hat die wahl gewonnen"
+              }
+            },
+            {
+              "name": {
+                "value": "welche nachrichten gibt es aus der region"
+              }
+            },
+            {
+              "name": {
+                "value": "wie hat der hc davos gespielt"
+              }
+            },
+            {
+              "name": {
+                "value": "wann ist das nächste spiel von basel"
+              }
+            },
+            {
+              "name": {
+                "value": "wer gewinnt die tour de france"
               }
             }
           ]
